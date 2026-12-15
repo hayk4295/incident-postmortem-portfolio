@@ -1,0 +1,26 @@
+{
+  "incident_id": "INC-001",
+  "title": "Synthetic worker queue delay",
+  "severity": "medium",
+  "summary": "A configured lab worker stopped draining jobs during a controlled test.",
+  "impact": "Reports from a synthetic queue arrived late; no real customers or production data were involved.",
+  "milestones": {
+    "started": "2026-12-14T04:00:00+04:00",
+    "detected": "2026-12-14T00:04:00Z",
+    "mitigated": "2026-12-14T00:10:00Z",
+    "resolved": "2026-12-14T00:15:00Z"
+  },
+  "events": [
+    {"at":"2026-12-14T00:11:00Z","observation":"Worker finished the oldest queued job."},
+    {"at":"2026-12-14T00:04:00Z","observation":"Lab queue-depth alert reached the test dashboard."}
+  ],
+  "analysis": {
+    "confidence": "confirmed",
+    "summary": "Worker concurrency was set to zero in the test configuration. The review compares config behavior, not individuals.",
+    "evidence": "Repeating the test with the previous worker configuration kept jobs moving."
+  },
+  "actions": [
+    {"id":"ACT-001","action":"Reject a zero worker count during configuration checks.","owner":"Platform practice team","due":"2026-12-19","status":"open"},
+    {"id":"ACT-002","action":"Verify the queue-depth alert in a controlled drill.","owner":"Service reliability practice team","due":"2026-12-17","status":"done","verification":"Synthetic alert and recovery were observed in a local drill."}
+  ]
+}
